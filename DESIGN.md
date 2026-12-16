@@ -27,17 +27,17 @@ Dwa motywy przełączane przyciskiem obok wyboru języka. Wybór jest zapisywany
 
 | Token | Dark (czarny + czerwień) | Light (srebrny + czerwień) |
 | --- | --- | --- |
-| `--bg` / `--bg2` | `#080506` / `#14090b` | `#d3c3cb` / `#fbe9ee` (srebrno-różowy) |
-| `--fg` | `#f6ede8` | `#2a0f16` |
-| `--muted` | `#c9b9b3` | `#5b3a44` |
+| `--bg` / `--bg2` | `#0b0305` / `#26070b` | `#c6cad2` / `#eceef2` (srebro) |
+| `--fg` | `#f8ece8` | `#241218` |
+| `--muted` | `#d3b8b2` | `#52424a` |
 | `--red` (akcent, duży tekst) | `#ff3b3b` | `#c40f22` |
 | `--red-ink` (mały tekst) | `#ff6b5f` | `#b30d1f` |
-| `--red-solid` (przyciski) | `#d3141f` | `#c40f22` |
-| `--pink` / `--pink-soft` | — | `#ff8fab` / `#ffd3df` |
-| `--glass` | `rgba(24,12,14,.58)` | `rgba(255,236,242,.62)` |
-| `--line` | `rgba(255,255,255,.16)` | `rgba(150,30,60,.22)` |
+| `--red-solid` (przyciski) | `#e01a26` | `#c40f22` |
+| `--pink` / `--pink-soft` | — | `#ff9db5` / `#ffe3ea` |
+| `--glass` | `rgba(40,8,13,.58)` | `rgba(255,255,255,.6)` |
+| `--line` | `rgba(255,95,90,.24)` | `rgba(130,30,50,.2)` |
 
-Motyw dark nawiązuje do grafiki z wersji 1 (czerwony jedwab na czerni). Motyw light to srebro z domieszką różu, z mocniejszą czerwienią i różem w akcentach: wstęgi tła na przemian czerwone i różowe, różowe poświaty, różowe karty wpisów i czerwono-różowy blok „społeczność”.
+Motyw dark nawiązuje do grafiki z wersji 1 (czerwony jedwab na czerni). Motyw light to srebro z wyraźną czerwienią i tylko szczyptą różu (co trzecia wstęga tła, jedna karta wpisu, delikatna poświata w rogu). Motyw dark ma czerwone poświaty w tle, czerwonawe szkło i mocniejsze, bardziej nasycone wstęgi.
 
 ## 4. Tło
 
@@ -45,7 +45,7 @@ Tła nie tworzy obraz. To komponent `components/Backdrop.tsx`: pojedynczy `<canv
 
 - Rysuje **7 falistych wstęg** („jedwab”), **4 miękkie poświaty** i **28 iskier** unoszących się w górę. Ruch jest ok. 2,7× szybszy niż w pierwszej wersji tła, a całość „oddycha” (pulsuje) w rytmie ok. 4 s.
 - **Lekkość:** rozdzielczość 40% okna (rozciągnięta CSS-em i rozmyta `blur(22px)`), około 35 klatek/s, bez bibliotek, bez żadnych plików obrazów.
-- **Motyw:** kolory wstęg i poświat są brane z aktualnego motywu (obserwator `data-theme`). W dark wstęgi są czerwone na czerni, w light na przemian czerwone i różowe, z różowymi poświatami.
+- **Motyw:** kolory wstęg i poświat są brane z aktualnego motywu (obserwator `data-theme`). W dark wstęgi są czerwone na czerni, w light głównie czerwone (co trzecia różowa), z delikatnymi różowymi poświatami.
 - **Oszczędność:** animacja pauzuje, gdy karta jest ukryta. Przy `prefers-reduced-motion` rysowana jest jedna klatka statyczna.
 
 ## 5. Typografia
