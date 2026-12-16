@@ -28,3 +28,13 @@ Design, motywy, tło i język: patrz [DESIGN.md](DESIGN.md).
 Workflow `.github/workflows/pages.yml` buduje i publikuje `out/`.
 W repozytorium: **Settings → Pages → Source: GitHub Actions**.
 Podstawowa ścieżka (`/sekstament`) jest brana z nazwy repozytorium.
+
+## Import wpisów z Facebooka
+
+Profil wymaga logowania, więc wpisy nie są pobierane automatycznie. Właściciel strony pobiera swoje dane (Ustawienia → „Pobierz informacje”, format JSON), a potem:
+
+```bash
+node scripts/import-facebook.mjs sciezka/do/posts.json pl
+```
+
+Skrypt tworzy pliki w `content/pl/wpisy/`. Tłumaczenia na angielski dodajemy osobno w `content/en/wpisy/`.
