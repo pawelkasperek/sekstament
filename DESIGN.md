@@ -42,8 +42,8 @@ Motyw dark nawiązuje do grafiki z wersji 1 (czerwony jedwab na czerni). Motyw l
 
 Tła nie tworzy obraz. To komponent `components/Backdrop.tsx`: pojedynczy `<canvas>` na całą stronę, `position: fixed`, pod treścią.
 
-- Rysuje **5 falistych wstęg** („jedwab”) i **3 miękkie poświaty**, które powoli dryfują.
-- **Lekkość:** rozdzielczość 40% okna (rozciągnięta CSS-em i rozmyta `blur(22px)`), około 30 klatek/s, bez bibliotek, bez żadnych plików obrazów.
+- Rysuje **7 falistych wstęg** („jedwab”), **4 miękkie poświaty** i **28 iskier** unoszących się w górę. Ruch jest ok. 2,7× szybszy niż w pierwszej wersji tła, a całość „oddycha” (pulsuje) w rytmie ok. 4 s.
+- **Lekkość:** rozdzielczość 40% okna (rozciągnięta CSS-em i rozmyta `blur(22px)`), około 35 klatek/s, bez bibliotek, bez żadnych plików obrazów.
 - **Motyw:** kolory wstęg i poświat są brane z aktualnego motywu (obserwator `data-theme`). W dark wstęgi są czerwone na czerni, w light czerwone na srebrze z białymi poświatami.
 - **Oszczędność:** animacja pauzuje, gdy karta jest ukryta. Przy `prefers-reduced-motion` rysowana jest jedna klatka statyczna.
 
