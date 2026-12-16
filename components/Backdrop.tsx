@@ -15,12 +15,12 @@ export function Backdrop() {
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const SCALE = 0.4;
     let w = 0, h = 0, raf = 0, last = 0, t0 = performance.now();
-    let rgb = "200,16,30", pink = "255,120,160", glow = "255,60,50", light = false;
+    let rgb = "200,16,30", pink = "235,90,125", glow = "255,60,50", light = false;
 
     const readTheme = () => {
       light = document.documentElement.dataset.theme === "light";
-      rgb = light ? "205,18,40" : "200,16,30";
-      glow = light ? "255,110,150" : "255,50,40";
+      rgb = light ? "160,8,26" : "225,18,30";
+      glow = light ? "255,255,255" : "255,40,40";
     };
     const resize = () => {
       w = cv.width = Math.ceil(innerWidth * SCALE);
@@ -48,7 +48,7 @@ export function Backdrop() {
         const y = (o.y + Math.cos(t * o.s * 1.3 + o.p) * 0.1) * h;
         const r = o.r * Math.max(w, h);
         const g = ctx.createRadialGradient(x, y, 0, x, y, r);
-        g.addColorStop(0, `rgba(${glow},${light ? 0.5 : 0.2})`);
+        g.addColorStop(0, `rgba(${glow},${light ? 0.5 : 0.36})`);
         g.addColorStop(1, `rgba(${glow},0)`);
         ctx.fillStyle = g;
         ctx.fillRect(0, 0, w, h);
@@ -58,7 +58,7 @@ export function Backdrop() {
       const pulse = 0.82 + 0.18 * Math.sin(t * 0.0016);
       for (let ri = 0; ri < ribbons.length; ri++) {
         const r = ribbons[ri];
-        const col = light && ri % 2 ? pink : rgb; // jasny motyw: na przemian czerwień i róż
+        const col = light && ri % 3 === 2 ? pink : rgb; // jasny motyw: głównie czerwień, co trzecia wstęga różowa
         const top: number[] = [], bot: number[] = [];
         const steps = 36;
         for (let k = 0; k <= steps; k++) {
@@ -73,8 +73,8 @@ export function Backdrop() {
         ctx.closePath();
         const g = ctx.createLinearGradient(0, 0, w, 0);
         g.addColorStop(0, `rgba(${col},0)`);
-        g.addColorStop(0.35, `rgba(${col},${(light ? 0.55 : 0.6) * pulse})`);
-        g.addColorStop(0.7, `rgba(${col},${(light ? 0.26 : 0.32) * pulse})`);
+        g.addColorStop(0.35, `rgba(${col},${(light ? 0.6 : 0.85) * pulse})`);
+        g.addColorStop(0.7, `rgba(${col},${(light ? 0.3 : 0.5) * pulse})`);
         g.addColorStop(1, `rgba(${col},0)`);
         ctx.fillStyle = g;
         ctx.fill();
