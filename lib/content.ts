@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
+import { locales, type Lang } from "./i18n";
 
 export type Kind = "wpisy" | "rozwazania";
 
@@ -10,16 +11,15 @@ export type Meta = {
   date: string;
   excerpt: string;
   tag?: string;
-  /** skąd pochodzi treść: facebook | landing | redakcja */
   source?: string;
   /** szkic = tekst roboczy do redakcji autora */
   draft?: boolean;
 };
 
-const root = path.join(process.cwd(), "content");
+const root = (lang: Lang) => path.join(process.cwd(), "content", lang);
 
-export function getAll(kind: Kind): Meta[] {
-  const dir = path.join(root, kind);
+export function getAll(lang: Lang, kind: Kind): Meta[] {
+  const dir = path.join(root(lang), kind);
   return fs
     .readdirSync(dir)
     .filter((f) => f.endsWith(".mdx"))
@@ -31,18 +31,23 @@ export function getAll(kind: Kind): Meta[] {
     .sort((a, b) => b.date.localeCompare(a.date));
 }
 
-export function getOne(kind: Kind, slug: string) {
-  const file = path.join(root, kind, `${slug}.mdx`);
+/** wszystkie pary lang+slug do generateStaticParams */
+export const allParams = (kind: Kind) => {
+  const all = locales.flatMap((lang) => getAll(lang, kind).map((m) => ({ lang, slug: m.slug })));
+  // output: "export" nie dopuszcza pustej listy — przy braku wpisów zwracamy zaślepkę (strona robi notFound)
+  return all.length ? all : locales.map((lang) => ({ lang, slug: "_" }));
+};
+
+export function getOne(lang: Lang, kind: Kind, slug: string) {
+  const file = path.join(root(lang), kind, `${slug}.mdx`);
   const { data, content } = matter(fs.readFileSync(file, "utf8"));
   return { meta: { slug, ...data, date: String(data.date) } as Meta, content };
 }
 
-export function getPage(name: string) {
-  const { data, content } = matter(fs.readFileSync(path.join(root, `${name}.mdx`), "utf8"));
+export function getPage(lang: Lang, name: string) {
+  const { data, content } = matter(fs.readFileSync(path.join(root(lang), `${name}.mdx`), "utf8"));
   return { data, content };
 }
 
-export const fmtDate = (d: string) =>
-  new Date(d).toLocaleDateString("pl-PL", { day: "numeric", month: "long", year: "numeric" });
-
-export const asset = (p: string) => `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${p}`;
+export const fmtDate = (d: string, locale: string) =>
+  new Date(d).toLocaleDateString(locale, { day: "numeric", month: "long", year: "numeric" });
