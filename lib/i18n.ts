@@ -28,7 +28,7 @@ export const dict = {
         ["Co buduje bliskość?", "Czasem wystarczy nazwać to, czego brakuje. Więcej czasu razem, czułości albo przestrzeni tylko dla siebie. Jedno konkretne pytanie może pomóc zrozumieć, czego potrzebuje druga osoba."],
       ],
     },
-    posts: { title: "Z profilu", all: "wszystkie wpisy →", read: "czytaj dalej" },
+    posts: { title: "Z profilu", all: "wszystkie wpisy →", read: "czytaj dalej", empty: "Wpisy pojawią się tutaj wkrótce. Do tego czasu rozmowa toczy się na Facebooku." },
     fbBand: {
       kicker: "społeczność",
       title: "Tu się czyta. Na Facebooku się rozmawia.",
@@ -76,7 +76,7 @@ export const dict = {
         ["What builds closeness?", "Sometimes it is enough to name what is missing: more time together, tenderness, or space just for yourself. One concrete question can help you understand what the other person needs."],
       ],
     },
-    posts: { title: "From the page", all: "all posts →", read: "read on" },
+    posts: { title: "From the page", all: "all posts →", read: "read on", empty: "Posts will appear here soon. Until then, the conversation happens on Facebook." },
     fbBand: {
       kicker: "community",
       title: "You read it here. You talk about it on Facebook.",

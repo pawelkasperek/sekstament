@@ -57,6 +57,11 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
           <h2>{d.posts.title}</h2>
           <Link href={`/${lang}/wpisy/`} className="more">{d.posts.all}</Link>
         </div>
+        {wpisy.length === 0 && (
+          <p className="empty">
+            {d.posts.empty} <a href={FB_URL} rel="noopener">Facebook ↗</a>
+          </p>
+        )}
         <div className="kartki">
           {wpisy.map((w, i) => (
             <Link key={w.slug} href={`/${lang}/wpisy/${w.slug}/`} className={`kartka k${i}`}>

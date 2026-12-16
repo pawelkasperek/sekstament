@@ -32,8 +32,11 @@ export function getAll(lang: Lang, kind: Kind): Meta[] {
 }
 
 /** wszystkie pary lang+slug do generateStaticParams */
-export const allParams = (kind: Kind) =>
-  locales.flatMap((lang) => getAll(lang, kind).map((m) => ({ lang, slug: m.slug })));
+export const allParams = (kind: Kind) => {
+  const all = locales.flatMap((lang) => getAll(lang, kind).map((m) => ({ lang, slug: m.slug })));
+  // output: "export" nie dopuszcza pustej listy — przy braku wpisów zwracamy zaślepkę (strona robi notFound)
+  return all.length ? all : locales.map((lang) => ({ lang, slug: "_" }));
+};
 
 export function getOne(lang: Lang, kind: Kind, slug: string) {
   const file = path.join(root(lang), kind, `${slug}.mdx`);

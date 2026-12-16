@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { getAll, fmtDate } from "@/lib/content";
-import { isLang, t, type Lang } from "@/lib/i18n";
+import { FB_URL, isLang, t, type Lang } from "@/lib/i18n";
 
 export default async function Wpisy({ params }: { params: Promise<{ lang: string }> }) {
   const { lang: raw } = await params;
@@ -13,6 +13,11 @@ export default async function Wpisy({ params }: { params: Promise<{ lang: string
         <h1>{d.pages.posts.title}</h1>
         <p className="lead">{d.pages.posts.lead}</p>
       </header>
+      {getAll(lang, "wpisy").length === 0 && (
+        <p className="empty">
+          {d.posts.empty} <a href={FB_URL} rel="noopener">Facebook ↗</a>
+        </p>
+      )}
       <div className="kartki wide">
         {getAll(lang, "wpisy").map((w, i) => (
           <Link key={w.slug} href={`/${lang}/wpisy/${w.slug}/`} className={`kartka k${i % 3}`}>

@@ -183,3 +183,6 @@ details p{margin:.8rem 0 0 3rem;max-width:60ch;color:var(--muted)}
   .squiggle path{animation:none;stroke-dashoffset:0}
   *{transition:none!important}
 }
+
+.empty{font-family:var(--serif);font-size:1.25rem;color:var(--muted);border:1.5px dashed var(--line);border-radius:1.6rem 2.4rem 1.6rem 2.4rem;padding:1.6rem;margin:0 0 1rem}
+.empty a{color:var(--red-ink);font-weight:600}
