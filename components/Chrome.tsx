@@ -1,41 +1,37 @@
 import Link from "next/link";
+import { LangSwitch, ThemeToggle } from "./Controls";
+import { FB_URL, t, type Lang } from "@/lib/i18n";
 
-const links = [
-  ["/wpisy/", "Wpisy"],
-  ["/rozwazania/", "Rozważania"],
-  ["/ksiazka/", "Książka"],
-] as const;
-
-export function Nav() {
+export function Header({ lang }: { lang: Lang }) {
+  const d = t(lang);
   return (
     <header className="nav">
-      <Link href="/" className="wordmark" aria-label="Sekstament — strona główna">
+      <div className="controls">
+        <LangSwitch lang={lang} label={d.ctl.lang} />
+        <ThemeToggle toLight={d.ctl.toLight} toDark={d.ctl.toDark} />
+      </div>
+      <Link href={`/${lang}/`} className="wordmark" aria-label="Sekstament">
         sekstament<b>.</b>
       </Link>
-      <nav aria-label="Główna">
-        {links.map(([href, label]) => (
-          <Link key={href} href={href}>
-            {label}
-          </Link>
-        ))}
-        <a className="fb" href="https://www.facebook.com/p/Sekstament-100082817727951/" rel="noopener">
-          Facebook ↗
-        </a>
+      <nav aria-label="Menu">
+        <Link href={`/${lang}/wpisy/`}>{d.nav.posts}</Link>
+        <Link href={`/${lang}/rozwazania/`}>{d.nav.essays}</Link>
+        <Link href={`/${lang}/ksiazka/`}>{d.nav.book}</Link>
+        <a className="fb" href={FB_URL} rel="noopener">{d.nav.fb} ↗</a>
       </nav>
     </header>
   );
 }
 
-export function Footer() {
+export function Footer({ lang }: { lang: Lang }) {
+  const d = t(lang);
   return (
     <footer className="footer">
-      <p className="footer-big">Czego <em>pragniesz?</em></p>
+      <p className="footer-big">{d.footer.big1} <em>{d.footer.big2}</em></p>
       <div className="footer-row">
-        <span>Sekstament · wersja testowa portalu</span>
-        <a href="https://www.facebook.com/p/Sekstament-100082817727951/" rel="noopener">
-          Profil na Facebooku ↗
-        </a>
-        <Link href="/">Na początek ↑</Link>
+        <span>{d.footer.note}</span>
+        <a href={FB_URL} rel="noopener">{d.footer.fb}</a>
+        <Link href={`/${lang}/`}>{d.footer.top}</Link>
       </div>
     </footer>
   );

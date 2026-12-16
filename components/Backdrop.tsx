@@ -1,0 +1,102 @@
+"use client";
+import { useEffect, useRef } from "react";
+
+/**
+ * Lekkie, animowane tło: faliste „jedwabne” wstęgi i miękkie poświaty.
+ * Renderowane w niskiej rozdzielczości (skalowane CSS-em + blur), ~30 kl./s,
+ * wstrzymywane gdy karta jest ukryta, statyczne przy prefers-reduced-motion.
+ */
+export function Backdrop() {
+  const ref = useRef<HTMLCanvasElement>(null);
+
+  useEffect(() => {
+    const cv = ref.current!;
+    const ctx = cv.getContext("2d")!;
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const SCALE = 0.4;
+    let w = 0, h = 0, raf = 0, last = 0, t0 = performance.now();
+    let rgb = "200,16,30", glow = "255,60,50", light = false;
+
+    const readTheme = () => {
+      light = document.documentElement.dataset.theme === "light";
+      rgb = light ? "181,16,28" : "200,16,30";
+      glow = light ? "255,255,255" : "255,50,40";
+    };
+    const resize = () => {
+      w = cv.width = Math.ceil(innerWidth * SCALE);
+      h = cv.height = Math.ceil(innerHeight * SCALE);
+    };
+
+    const ribbons = Array.from({ length: 5 }, (_, i) => ({
+      y: 0.15 + i * 0.19,
+      amp: 0.07 + (i % 3) * 0.03,
+      freq: 1.1 + i * 0.35,
+      speed: 0.00006 + i * 0.000018,
+      phase: i * 1.7,
+      thick: 0.05 + (i % 2) * 0.05,
+    }));
+    const orbs = Array.from({ length: 3 }, (_, i) => ({ x: 0.2 + i * 0.3, y: 0.3 + (i % 2) * 0.4, r: 0.35 + i * 0.08, s: 0.00005 + i * 0.00002, p: i * 2.1 }));
+
+    const draw = (now: number) => {
+      const t = now - t0;
+      ctx.clearRect(0, 0, w, h);
+
+      for (const o of orbs) {
+        const x = (o.x + Math.sin(t * o.s + o.p) * 0.12) * w;
+        const y = (o.y + Math.cos(t * o.s * 1.3 + o.p) * 0.1) * h;
+        const r = o.r * Math.max(w, h);
+        const g = ctx.createRadialGradient(x, y, 0, x, y, r);
+        g.addColorStop(0, `rgba(${glow},${light ? 0.55 : 0.2})`);
+        g.addColorStop(1, `rgba(${glow},0)`);
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, w, h);
+      }
+
+      for (const r of ribbons) {
+        const top: number[] = [], bot: number[] = [];
+        const steps = 36;
+        for (let k = 0; k <= steps; k++) {
+          const u = k / steps;
+          const y = (r.y + Math.sin(u * r.freq * 6.28 + t * r.speed * 6 + r.phase) * r.amp + Math.sin(u * 3 + t * r.speed * 3) * 0.02) * h;
+          const th = (r.thick + Math.sin(u * 5 + r.phase + t * r.speed * 4) * r.thick * 0.6) * h;
+          top.push(y); bot.push(y + Math.max(th, 1));
+        }
+        ctx.beginPath();
+        for (let k = 0; k <= steps; k++) ctx.lineTo((k / steps) * w, top[k]);
+        for (let k = steps; k >= 0; k--) ctx.lineTo((k / steps) * w, bot[k]);
+        ctx.closePath();
+        const g = ctx.createLinearGradient(0, 0, w, 0);
+        g.addColorStop(0, `rgba(${rgb},0)`);
+        g.addColorStop(0.35, `rgba(${rgb},${light ? 0.32 : 0.55})`);
+        g.addColorStop(0.7, `rgba(${rgb},${light ? 0.16 : 0.28})`);
+        g.addColorStop(1, `rgba(${rgb},0)`);
+        ctx.fillStyle = g;
+        ctx.fill();
+      }
+    };
+
+    const loop = (now: number) => {
+      raf = requestAnimationFrame(loop);
+      if (now - last < 33) return;
+      last = now;
+      draw(now);
+    };
+
+    readTheme(); resize();
+    draw(performance.now());
+    if (!reduce) raf = requestAnimationFrame(loop);
+
+    const mo = new MutationObserver(() => { readTheme(); if (reduce) draw(performance.now()); });
+    mo.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+    const onResize = () => { resize(); draw(performance.now()); };
+    addEventListener("resize", onResize);
+    const onVis = () => {
+      cancelAnimationFrame(raf);
+      if (!document.hidden && !reduce) raf = requestAnimationFrame(loop);
+    };
+    document.addEventListener("visibilitychange", onVis);
+    return () => { cancelAnimationFrame(raf); mo.disconnect(); removeEventListener("resize", onResize); document.removeEventListener("visibilitychange", onVis); };
+  }, []);
+
+  return <canvas ref={ref} className="backdrop" aria-hidden />;
+}
