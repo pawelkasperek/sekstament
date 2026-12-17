@@ -25,19 +25,20 @@ Interpretacja: projekt skoncentrowany na człowieku, a nie szablonowy. Nie dotyc
 
 Dwa motywy przełączane przyciskiem obok wyboru języka. Wybór jest zapisywany w `localStorage` (`theme`). Bez zapisu obowiązuje ustawienie systemu (`prefers-color-scheme`). Atrybut `data-theme` na `<html>` ustawia mały skrypt przed pierwszym renderem (bez błysku) i ponownie przy zmianie języka.
 
-| Token | Dark (czarny + czerwień) | Light (srebrny + czerwień) |
+| Token | Dark (czerń + srebro) | Light (srebro + czerń) |
 | --- | --- | --- |
-| `--bg` / `--bg2` | `#0b0305` / `#26070b` | `#c6cad2` / `#eceef2` (srebro) |
-| `--fg` | `#f8ece8` | `#241218` |
-| `--muted` | `#d3b8b2` | `#52424a` |
-| `--red` (akcent, duży tekst) | `#ff3b3b` | `#c40f22` |
-| `--red-ink` (mały tekst) | `#ff6b5f` | `#b30d1f` |
-| `--red-solid` (przyciski) | `#e01a26` | `#c40f22` |
-| `--pink` / `--pink-soft` | — | `#ff9db5` / `#ffe3ea` |
-| `--glass` | `rgba(40,8,13,.58)` | `rgba(255,255,255,.6)` |
-| `--line` | `rgba(255,95,90,.24)` | `rgba(130,30,50,.2)` |
+| `--bg` / `--bg2` | `#0b0a0b` / `#1b1719` | `#b3b7be` / `#e6e9ed` |
+| `--fg` | `#eeecec` (srebrna biel) | `#141213` (czerń) |
+| `--muted` | `#b4b0b3` | `#484a50` |
+| `--red` (akcent, duży tekst) | `#c8274a` (wiśnia) | `#8e1028` (ciemna wiśnia) |
+| `--red-ink` (mały tekst) | `#e0607a` | `#8e1028` |
+| `--red-solid` (przyciski) | `#9b1230` | `#8e1028` |
+| `--glass` | `rgba(24,20,22,.62)` | `rgba(255,255,255,.58)` |
+| `--line` | `rgba(215,215,222,.17)` | `rgba(20,18,19,.2)` |
 
-Motyw dark nawiązuje do grafiki z wersji 1 (czerwony jedwab na czerni). Motyw light to srebro z wyraźną czerwienią i tylko szczyptą różu (co trzecia wstęga tła, jedna karta wpisu, delikatna poświata w rogu). Motyw dark ma czerwone poświaty w tle, czerwonawe szkło i mocniejsze, bardziej nasycone wstęgi.
+Barwy wiodące to **czerń i srebro**. Czerwień jest **wiśniowa** (głębsza, mniej jaskrawa niż czerwień z wersji 1) i pełni rolę akcentu: przyciski, kluczowe słowo nagłówka, blok „społeczność”, wstęgi tła. Nie używamy różu.
+
+Motyw dark: głęboka czerń ze srebrnymi smugami i dyskretną wiśniową poświatą. Motyw light: srebrne tło z czarnym tekstem, grafitowo-białymi wstęgami i wiśnią tylko w drobnych akcentach (nagłówek, przyciski, ramki pytań).
 
 ## 4. Tło
 
@@ -45,7 +46,7 @@ Tła nie tworzy obraz. To komponent `components/Backdrop.tsx`: pojedynczy `<canv
 
 - Rysuje **7 falistych wstęg** („jedwab”), **4 miękkie poświaty** i **28 iskier** unoszących się w górę. Ruch jest ok. 2,7× szybszy niż w pierwszej wersji tła, a całość „oddycha” (pulsuje) w rytmie ok. 4 s.
 - **Lekkość:** rozdzielczość 40% okna (rozciągnięta CSS-em i rozmyta `blur(22px)`), około 35 klatek/s, bez bibliotek, bez żadnych plików obrazów.
-- **Motyw:** kolory wstęg i poświat są brane z aktualnego motywu (obserwator `data-theme`). W dark wstęgi są czerwone na czerni, w light głównie czerwone (co trzecia różowa), z delikatnymi różowymi poświatami.
+- **Motyw:** kolory wstęg i poświat są brane z aktualnego motywu (obserwator `data-theme`). W dark wstęgi są wiśniowe na czerni, a co trzecia jest srebrna i słabsza. W light dominują grafitowe i białe (połysk) wstęgi na srebrze, a wiśniowa jest tylko jedna, jako akcent.
 - **Oszczędność:** animacja pauzuje, gdy karta jest ukryta. Przy `prefers-reduced-motion` rysowana jest jedna klatka statyczna.
 
 ## 5. Typografia
