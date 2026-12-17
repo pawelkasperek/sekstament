@@ -1,20 +1,20 @@
 /* ============ Tokeny — patrz DESIGN.md ============ */
 :root,[data-theme="dark"]{
-  --bg:#0b0305; --bg2:#26070b;
-  --fg:#f8ece8; --muted:#d3b8b2;
-  --red:#ff3b3b; --red-ink:#ff6b5f; --red-solid:#e01a26; --on-red:#fff;
-  --glass:rgba(40,8,13,.58); --glass-strong:rgba(54,10,16,.82); --line:rgba(255,95,90,.24);
-  --shadow:0 18px 50px rgba(0,0,0,.55);
-  --mark:rgba(255,59,59,.34);
+  --bg:#0b0a0b; --bg2:#1b1719;
+  --fg:#eeecec; --muted:#b4b0b3;
+  --red:#c8274a; --red-ink:#e0607a; --red-solid:#9b1230; --on-red:#fff;
+  --glass:rgba(24,20,22,.62); --glass-strong:rgba(34,29,32,.86); --line:rgba(215,215,222,.17);
+  --shadow:0 18px 50px rgba(0,0,0,.6);
+  --mark:rgba(200,39,74,.3);
   color-scheme:dark;
 }
 [data-theme="light"]{
-  --bg:#c6cad2; --bg2:#eceef2;
-  --fg:#241218; --muted:#52424a;
-  --red:#c40f22; --red-ink:#b30d1f; --red-solid:#c40f22; --on-red:#fff; --pink:#ff9db5; --pink-soft:#ffe3ea;
-  --glass:rgba(255,255,255,.6); --glass-strong:rgba(255,255,255,.86); --line:rgba(130,30,50,.2);
-  --shadow:0 18px 40px rgba(80,60,80,.2);
-  --mark:rgba(196,15,34,.2);
+  --bg:#bfc3c9; --bg2:#eceef1;
+  --fg:#141213; --muted:#484a50;
+  --red:#8e1028; --red-ink:#8e1028; --red-solid:#8e1028; --on-red:#fff;
+  --glass:rgba(255,255,255,.58); --glass-strong:rgba(255,255,255,.86); --line:rgba(20,18,19,.2);
+  --shadow:0 18px 40px rgba(50,55,70,.22);
+  --mark:rgba(142,16,40,.18);
   color-scheme:light;
 }
 :root{
@@ -86,12 +86,12 @@ summary::-webkit-details-marker{display:none}
 .num{font-family:var(--hand);color:var(--red-ink);font-size:1.8rem}
 details p{margin:.8rem 0 0 3rem;max-width:60ch;color:var(--muted)}
 
-.fbband{background:linear-gradient(135deg,color-mix(in srgb,var(--red-solid) 85%,#000),color-mix(in srgb,var(--red-solid) 55%,#000));color:#fff;border-color:transparent}
+.fbband{background:linear-gradient(135deg,#7b0f22,#a21a38);color:#fff;border-color:transparent}
 .fbband .kicker{color:#ffd9d2}
 .fb-card{max-width:760px}
 .fb-card h2{margin-bottom:1rem}
 .fb-card p:not(.kicker){font-family:var(--serif);font-size:1.3rem;margin:0 0 1.6rem}
-.fbband .btn{background:#fff;color:#8e0b16;box-shadow:0 8px 24px #0004}
+.fbband .btn{background:#fff;color:#7b0f22;box-shadow:0 8px 24px #0004}
 
 .sek-head{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;flex-wrap:wrap;margin-bottom:2rem}
 .sek-head h2{font-size:clamp(2.3rem,6vw,4.4rem)}
@@ -187,19 +187,19 @@ details p{margin:.8rem 0 0 3rem;max-width:60ch;color:var(--muted)}
 .empty{font-family:var(--serif);font-size:1.25rem;color:var(--muted);border:1.5px dashed var(--line);border-radius:1.6rem 2.4rem 1.6rem 2.4rem;padding:1.6rem;margin:0 0 1rem}
 .empty a{color:var(--red-ink);font-weight:600}
 
-/* ---- ciemny motyw: czerwone poświaty w tle ---- */
-[data-theme="dark"] body{background:radial-gradient(70% 55% at 15% 0%,rgba(200,16,30,.34),transparent 70%),radial-gradient(60% 50% at 90% 70%,rgba(160,10,25,.28),transparent 70%),radial-gradient(120% 90% at 50% 0%,var(--bg2),var(--bg));background-attachment:fixed}
-[data-theme="dark"] .kartka.k1{background:rgba(120,14,24,.7)}
-[data-theme="dark"] .kartka.k2{background:rgba(80,10,18,.75)}
-[data-theme="dark"] .h1b{text-shadow:0 0 40px rgba(255,59,59,.45)}
+/* ---- ciemny motyw: czerń i srebro, wiśniowa poświata ---- */
+[data-theme="dark"] body{background:radial-gradient(65% 50% at 12% 0%,rgba(155,18,48,.14),transparent 70%),radial-gradient(60% 50% at 92% 75%,rgba(120,14,38,.08),transparent 70%),radial-gradient(120% 90% at 50% 0%,var(--bg2),var(--bg));background-attachment:fixed}
+[data-theme="dark"] .kartka.k1{background:rgba(58,22,32,.72)}
+[data-theme="dark"] .kartka.k2{background:rgba(46,44,50,.8)}
+[data-theme="dark"] .h1b{text-shadow:0 0 36px rgba(200,39,74,.35)}
 
-/* ---- jasny motyw: srebro + czerwień, różu tylko szczypta ---- */
-[data-theme="light"] body{background:radial-gradient(70% 60% at 88% 6%,rgba(255,157,181,.14),transparent 70%),radial-gradient(60% 55% at 8% 55%,rgba(196,15,34,.12),transparent 70%),radial-gradient(120% 90% at 50% 0%,var(--bg2),var(--bg));background-attachment:fixed}
+/* ---- jasny motyw: srebro i czerń, wiśniowa czerwień ---- */
+[data-theme="light"] body{background:radial-gradient(70% 55% at 90% 4%,rgba(255,255,255,.7),transparent 70%),radial-gradient(60% 55% at 6% 60%,rgba(142,16,40,.08),transparent 70%),radial-gradient(120% 90% at 50% 0%,var(--bg2),var(--bg));background-attachment:fixed}
 [data-theme="light"] .kartka.k0{background:var(--glass-strong)}
-[data-theme="light"] .kartka.k1{background:var(--pink-soft)}
-[data-theme="light"] .kartka.k2{background:rgba(196,15,34,.12)}
+[data-theme="light"] .kartka.k1{background:rgba(210,214,220,.85)}
+[data-theme="light"] .kartka.k2{background:rgba(142,16,40,.1)}
 [data-theme="light"] .h1b{color:var(--red)}
 [data-theme="light"] .squiggle{stroke:var(--fg)}
 [data-theme="light"] details{border-left:6px solid var(--red)}
-[data-theme="light"] .fbband{background:linear-gradient(135deg,#a50e19,#d81b36)}
+[data-theme="light"] .fbband{background:linear-gradient(135deg,#6e0b1f,#9b1230)}
 [data-theme="light"] .footer-big em{color:var(--red)}
