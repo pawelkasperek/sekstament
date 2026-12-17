@@ -59,9 +59,10 @@ export function Backdrop() {
       const pulse = 0.82 + 0.18 * Math.sin(t * 0.0016);
       for (let ri = 0; ri < ribbons.length; ri++) {
         const r = ribbons[ri];
-        const sheen = ri % 3 === 2; // co trzecia wstęga: srebrny/biały połysk zamiast wiśni
-        const col = sheen ? alt : rgb;
-        const mul = sheen ? (light ? 1.2 : 0.55) : 1;
+        const sheen = ri % 3 === 2; // dark: co trzecia wstęga srebrna
+        // light: głównie grafit i biały połysk, wiśnia tylko jako jedna wstęga-akcent
+        const col = light ? (ri === 3 ? rgb : ri % 2 === 0 ? "62,64,74" : alt) : sheen ? alt : rgb;
+        const mul = light ? (ri === 3 ? 1 : ri % 2 === 0 ? 0.7 : 1.2) : sheen ? 0.55 : 1;
         const top: number[] = [], bot: number[] = [];
         const steps = 36;
         for (let k = 0; k <= steps; k++) {

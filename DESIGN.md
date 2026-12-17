@@ -27,7 +27,7 @@ Dwa motywy przełączane przyciskiem obok wyboru języka. Wybór jest zapisywany
 
 | Token | Dark (czerń + srebro) | Light (srebro + czerń) |
 | --- | --- | --- |
-| `--bg` / `--bg2` | `#0b0a0b` / `#1b1719` | `#bfc3c9` / `#eceef1` |
+| `--bg` / `--bg2` | `#0b0a0b` / `#1b1719` | `#b3b7be` / `#e6e9ed` |
 | `--fg` | `#eeecec` (srebrna biel) | `#141213` (czerń) |
 | `--muted` | `#b4b0b3` | `#484a50` |
 | `--red` (akcent, duży tekst) | `#c8274a` (wiśnia) | `#8e1028` (ciemna wiśnia) |
@@ -38,7 +38,7 @@ Dwa motywy przełączane przyciskiem obok wyboru języka. Wybór jest zapisywany
 
 Barwy wiodące to **czerń i srebro**. Czerwień jest **wiśniowa** (głębsza, mniej jaskrawa niż czerwień z wersji 1) i pełni rolę akcentu: przyciski, kluczowe słowo nagłówka, blok „społeczność”, wstęgi tła. Nie używamy różu.
 
-Motyw dark: głęboka czerń ze srebrnymi smugami i dyskretną wiśniową poświatą. Motyw light: srebrne tło z czarnym tekstem i wiśniowymi akcentami.
+Motyw dark: głęboka czerń ze srebrnymi smugami i dyskretną wiśniową poświatą. Motyw light: srebrne tło z czarnym tekstem, grafitowo-białymi wstęgami i wiśnią tylko w drobnych akcentach (nagłówek, przyciski, ramki pytań).
 
 ## 4. Tło
 
@@ -46,7 +46,7 @@ Tła nie tworzy obraz. To komponent `components/Backdrop.tsx`: pojedynczy `<canv
 
 - Rysuje **7 falistych wstęg** („jedwab”), **4 miękkie poświaty** i **28 iskier** unoszących się w górę. Ruch jest ok. 2,7× szybszy niż w pierwszej wersji tła, a całość „oddycha” (pulsuje) w rytmie ok. 4 s.
 - **Lekkość:** rozdzielczość 40% okna (rozciągnięta CSS-em i rozmyta `blur(22px)`), około 35 klatek/s, bez bibliotek, bez żadnych plików obrazów.
-- **Motyw:** kolory wstęg i poświat są brane z aktualnego motywu (obserwator `data-theme`). W dark wstęgi są wiśniowe na czerni, a co trzecia jest srebrna i słabsza. W light wstęgi są wiśniowe na srebrze, a co trzecia jest białym połyskiem.
+- **Motyw:** kolory wstęg i poświat są brane z aktualnego motywu (obserwator `data-theme`). W dark wstęgi są wiśniowe na czerni, a co trzecia jest srebrna i słabsza. W light dominują grafitowe i białe (połysk) wstęgi na srebrze, a wiśniowa jest tylko jedna, jako akcent.
 - **Oszczędność:** animacja pauzuje, gdy karta jest ukryta. Przy `prefers-reduced-motion` rysowana jest jedna klatka statyczna.
 
 ## 5. Typografia
